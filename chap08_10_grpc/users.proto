@@ -1,0 +1,34 @@
+syntax = "proto3";
+package users.v1;
+option go_package = "github.com";
+
+service Users {
+  rpc GetUser (UserGetRequest) returns (UserGetReply) {}
+  rpc GetHelp (stream UserHelpRequest) returns (stream UserHelpReply) {}
+}
+
+message UserGetRequest {
+  string email = 1;
+  string id = 2;
+}
+
+message User {
+  string id = 1;
+  string first_name = 2;
+  string last_name = 3;
+}
+
+message UserGetReply {
+  User user = 1;
+}
+
+message UserHelpRequest {
+  oneof payload {
+    string user_id = 1;
+    string text = 2;
+  }
+}
+
+message UserHelpReply {
+  string response = 1;
+}
