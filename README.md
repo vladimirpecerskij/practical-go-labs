@@ -1,5 +1,7 @@
 # Practical Go — Лабораторные работы (Амит Саха)
 
+[![Practical Go Labs CI](https://github.compractical-go-labs/actions/workflows/go-ci.yml/badge.svg)](https://github.compractical-go-labs/actions/workflows/go-ci.yml)
+
 Практические лабораторные работы и тесты по книге Амита Сахи *«Практический Go: создание масштабируемых сетевых и несетевых приложений»*.
 
 ## Структура репозитория
