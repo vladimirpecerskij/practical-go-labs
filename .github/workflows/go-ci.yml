@@ -1,0 +1,22 @@
+name: Practical Go Labs CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-all-go-modules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+      - name: Run unit and integration tests across all modules
+        run: |
+          for mod in chap01_02_cli chap03_04_http_client chap05_07_http_server chap08_10_grpc chap11_storage appendix_observability_deploy; do
+            echo "=== Testing $mod ==="
+            (cd "$mod" && go test -v ./...)
+          done
